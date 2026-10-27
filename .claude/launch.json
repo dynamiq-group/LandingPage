@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "remotion-studio",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "video", "run", "dev", "--", "--port", "3003", "--no-open"],
+      "port": 3003
+    },
+    {
+      "name": "website",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "dynamiq", "run", "dev", "--", "--port", "3100"],
+      "port": 3100
+    }
+  ]
+}
