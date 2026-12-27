@@ -1,0 +1,284 @@
+{
+  "schema_version": "2",
+  "site": {"origins": ["https://www.studio.example"], "platform": "wordpress"},
+  "navigation": {"router": "full_load", "settle_ms": 1000},
+  "page_types": [
+    {"id": "home", "label": "Home", "kind": "home", "match": {"url_patterns": ["^/$"]}},
+    {
+      "id": "service",
+      "label": "Service",
+      "kind": "article",
+      "match": {"url_patterns": ["^/services/[a-z0-9-]+/?$"]},
+      "components": [
+        {
+          "id": "faq",
+          "hint": "accordion",
+          "label": "Questions",
+          "root": {"any_of": [{"role": "region", "name": "Questions"}]},
+          "state": {"text": {"read": "text", "source": {"from": "text", "transform": "trim"}}}
+        },
+        {
+          "id": "book-link",
+          "hint": "section",
+          "label": "Booking link",
+          "root": {"any_of": [{"data_attr": {"name": "data-booking"}}]},
+          "parts": {"book": {"any_of": [{"role": "link", "name": "Book a session"}]}},
+          "point_only_parts": [{"part": "book", "label": "Book a session"}],
+          "state": {
+            "label": {
+              "read": "text",
+              "source": {
+                "from": "text",
+                "target": {"any_of": [{"role": "link", "name": "Book a session"}]},
+                "transform": "trim"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "kind": "contact",
+      "match": {"url_patterns": ["^/contact/?$"]},
+      "components": [
+        {
+          "id": "enquiry",
+          "hint": "form",
+          "label": "Enquiry form",
+          "root": {"any_of": [{"id": "enquiry-form"}]},
+          "parts": {
+            "name": {"any_of": [{"id": "enquiry-name"}]},
+            "email": {"any_of": [{"id": "enquiry-email"}]},
+            "topic": {"any_of": [{"id": "enquiry-topic"}]},
+            "message": {"any_of": [{"id": "enquiry-message"}]},
+            "send": {"any_of": [{"role": "button", "name": "Send"}]},
+            "marketing": {"any_of": [{"id": "enquiry-marketing"}]}
+          },
+          "typing_parts": ["name", "email", "topic", "message"],
+          "fields": {
+            "name": {
+              "label": "Name",
+              "type": "text",
+              "purpose": "name",
+              "required": true,
+              "max_length": 80
+            },
+            "email": {
+              "label": "Email",
+              "type": "email",
+              "purpose": "email",
+              "required": true,
+              "max_length": 120
+            },
+            "topic": {
+              "label": "Topic",
+              "type": "select",
+              "purpose": "other",
+              "required": false,
+              "max_length": 40,
+              "options": ["A question", "A group session", "Something else"]
+            },
+            "message": {
+              "label": "Message",
+              "type": "textarea",
+              "purpose": "message",
+              "required": true,
+              "max_length": 1000
+            }
+          },
+          "point_only_parts": [{"part": "send", "label": "Send"}],
+          "consent_parts": [{"part": "marketing", "kind": "checkbox", "label": "Email me news and offers"}],
+          "state": {
+            "fields": {
+              "read": "text",
+              "source": {
+                "from": "text",
+                "target": {"any_of": [{"id": "enquiry-summary"}]},
+                "transform": "trim"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "booking",
+      "label": "Booking",
+      "kind": "other",
+      "match": {"url_patterns": ["^/book/?$"]},
+      "components": [
+        {
+          "id": "session-booking",
+          "hint": "booking_step",
+          "label": "Session booking",
+          "root": {"any_of": [{"id": "booking-flow"}]},
+          "parts": {
+            "session": {"any_of": [{"form_name": "session-type"}]},
+            "next": {"any_of": [{"role": "button", "name": "Next"}]},
+            "confirm": {"any_of": [{"role": "button", "name": "Confirm booking"}]}
+          },
+          "values": [{"label": "Introductory session"}, {"label": "Group session"}],
+          "point_only_parts": [{"part": "confirm", "label": "Confirm booking"}],
+          "state": {
+            "step": {
+              "read": "text",
+              "source": {
+                "from": "text",
+                "target": {"any_of": [{"aria_label": "Booking step"}]},
+                "transform": "trim"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "page",
+      "label": "Information page",
+      "kind": "policy",
+      "match": {"url_patterns": ["^/(?:about|faq|prices|cancellations)/?$"]}
+    }
+  ],
+  "pages": [
+    {"id": "home", "label": "Home", "path": "/"},
+    {"id": "about", "label": "About", "path": "/about"},
+    {"id": "faq", "label": "Questions", "path": "/faq"},
+    {"id": "prices", "label": "Prices", "path": "/prices"},
+    {"id": "cancellations", "label": "Cancellations", "path": "/cancellations"},
+    {"id": "contact", "label": "Contact", "path": "/contact"},
+    {"id": "book", "label": "Booking", "path": "/book"}
+  ],
+  "listings": [{"id": "services", "label": "Services", "path": "/services"}],
+  "tools": [
+    {
+      "id": "show_questions",
+      "title": "Show the questions on this service",
+      "description": "Opens the questions section of this service page and points at it.",
+      "template": "show_section",
+      "available_on": ["service"],
+      "when": {"requires": [{"component": "faq"}]},
+      "args": [],
+      "steps": [
+        {"type": "scroll_to", "target": {"component": "faq"}},
+        {"type": "highlight", "target": {"component": "faq"}}
+      ],
+      "read_back": [{"what": "state", "component": "faq", "names": ["text"]}],
+      "ends": "same_page"
+    },
+    {
+      "id": "point_at_booking",
+      "title": "Show where to book",
+      "description": "Points at the booking link on this service page; the visitor follows it.",
+      "template": "show_section",
+      "available_on": ["service"],
+      "when": {"requires": [{"component": "book-link", "part": "book"}]},
+      "args": [],
+      "steps": [
+        {"type": "scroll_to", "target": {"component": "book-link", "part": "book"}},
+        {"type": "highlight", "target": {"component": "book-link", "part": "book"}}
+      ],
+      "read_back": [{"what": "state", "component": "book-link", "names": ["label"]}],
+      "ends": "same_page"
+    },
+    {
+      "id": "fill_enquiry",
+      "title": "Fill in a form",
+      "description": "Types the visitor's details into the form's declared fields and reads them back for the visitor to confirm.",
+      "template": "fill_form",
+      "available_on": ["contact"],
+      "args": [
+        {
+          "name": "details",
+          "kind": "map",
+          "keys": ["name", "email", "topic", "message"],
+          "max_length": 1000,
+          "required": true
+        }
+      ],
+      "steps": [
+        {
+          "type": "type_text",
+          "target": {"component": "enquiry", "part": "name"},
+          "arg": "details"
+        },
+        {
+          "type": "type_text",
+          "target": {"component": "enquiry", "part": "email"},
+          "arg": "details"
+        },
+        {
+          "type": "type_text",
+          "target": {"component": "enquiry", "part": "topic"},
+          "arg": "details"
+        },
+        {
+          "type": "type_text",
+          "target": {"component": "enquiry", "part": "message"},
+          "arg": "details"
+        }
+      ],
+      "read_back": [{"what": "state", "component": "enquiry", "names": ["fields"]}],
+      "ends": "same_page"
+    },
+    {
+      "id": "send_enquiry",
+      "title": "Send a form",
+      "description": "Sends the form just filled, only after reading back what is filled and hearing the visitor say it is correct and to send it.",
+      "template": "submit_form",
+      "available_on": ["contact"],
+      "args": [],
+      "steps": [{"type": "submit_form", "target": {"component": "enquiry", "part": "send"}}],
+      "read_back": [{"what": "item"}],
+      "ends": "same_page"
+    },
+    {
+      "id": "fill_booking",
+      "title": "Fill in a booking",
+      "description": "Fills the booking steps up to the confirm button, which the visitor presses.",
+      "template": "run_booking",
+      "available_on": ["booking"],
+      "args": [
+        {
+          "name": "session",
+          "kind": "enum",
+          "values": ["Introductory session", "Group session"],
+          "from_component": "session-booking",
+          "required": true
+        }
+      ],
+      "steps": [
+        {
+          "type": "choose_option",
+          "group": {"component": "session-booking", "part": "session"},
+          "value": "{args.session}",
+          "value_match": "label_exact",
+          "control": "auto"
+        },
+        {"type": "click", "target": {"component": "session-booking", "part": "next"}},
+        {"type": "wait_settled", "target": {"component": "session-booking"}}
+      ],
+      "read_back": [{"what": "state", "component": "session-booking", "names": ["step"]}],
+      "ends": "same_page"
+    }
+  ],
+  "goals": [
+    {
+      "id": "book-session",
+      "label": "Book a session",
+      "kind": "book",
+      "page": "book",
+      "locator": {"any_of": [{"role": "link", "name": "Book a session"}]},
+      "next_step": "Press Book a session in the booking section of a service page. The booking page opens, where you pick a session and a time and confirm it."
+    },
+    {
+      "id": "contact",
+      "label": "Contact us",
+      "kind": "contact",
+      "page": "contact",
+      "locator": {"any_of": [{"role": "link", "name": "Contact us"}]},
+      "next_step": "Press Contact us in the footer. The contact page opens with a short enquiry form, and the studio replies by email."
+    }
+  ]
+}

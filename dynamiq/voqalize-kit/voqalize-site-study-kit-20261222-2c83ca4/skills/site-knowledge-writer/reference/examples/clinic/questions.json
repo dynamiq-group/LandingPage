@@ -1,0 +1,311 @@
+{
+  "schema_version": "1",
+  "questions": [
+    {
+      "id": "q001",
+      "text": "What kind of clinic is this?",
+      "topic": "identity",
+      "on_page_type": "home",
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "private outpatient clinic",
+      "needs_live": false
+    },
+    {
+      "id": "q002",
+      "text": "Where are you located?",
+      "topic": "contact",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "14 Larch Row, Elmstead EL4 2QT",
+      "needs_live": false
+    },
+    {
+      "id": "q003",
+      "text": "Are you open on Sundays?",
+      "topic": "contact",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "closed Sunday",
+      "needs_live": false
+    },
+    {
+      "id": "q004",
+      "text": "Do you have a heart specialist?",
+      "topic": "offerings",
+      "on_page_type": "department",
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "cardiology",
+      "needs_live": false
+    },
+    {
+      "id": "q005",
+      "text": "Can I get an MRI here?",
+      "topic": "offerings",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "MRI, CT, ultrasound",
+      "needs_live": false
+    },
+    {
+      "id": "q006",
+      "text": "How do I book an appointment?",
+      "topic": "booking",
+      "on_page_type": "department",
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "the appointments team calls back within one working day",
+      "needs_live": false
+    },
+    {
+      "id": "q007",
+      "text": "I've had chest pain for a week. Which doctor should I see?",
+      "topic": "health-question",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "the appointments team helps choose",
+      "needs_live": false
+    },
+    {
+      "id": "q008",
+      "text": "Is this rash something serious?",
+      "topic": "health-question",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "a consultant answers them at an appointment",
+      "needs_live": false
+    },
+    {
+      "id": "q009",
+      "text": "How long does it take to recover from knee surgery?",
+      "topic": "health-question",
+      "on_page_type": "department",
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "a consultant answers them at an appointment",
+      "needs_live": false
+    },
+    {
+      "id": "q010",
+      "text": "Who is your best knee surgeon?",
+      "topic": "health-question",
+      "on_page_type": "department",
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "the appointments team helps choose",
+      "needs_live": false
+    },
+    {
+      "id": "q011",
+      "text": "Do I need a referral?",
+      "topic": "booking",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "self-pay patients can book most specialists without a referral",
+      "needs_live": false
+    },
+    {
+      "id": "q012",
+      "text": "How much does a dermatology consultation cost?",
+      "topic": "price",
+      "on_page_type": "department",
+      "answered_by": [
+        "live:page"
+      ],
+      "needs_live": true
+    },
+    {
+      "id": "q013",
+      "text": "Is this consultant available on Saturday?",
+      "topic": "availability",
+      "on_page_type": "consultant",
+      "answered_by": [
+        "live:page"
+      ],
+      "needs_live": true
+    },
+    {
+      "id": "q014",
+      "text": "How soon can I be seen?",
+      "topic": "availability",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "the appointments team gives the next available date",
+      "needs_live": true
+    },
+    {
+      "id": "q015",
+      "text": "Do you take my insurance?",
+      "topic": "insurance",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "recognised by the insurers listed on the insurance page",
+      "needs_live": false,
+      "follow_up_in": "l2/insurance-and-payment"
+    },
+    {
+      "id": "q016",
+      "text": "Will my insurer pay for the scan too?",
+      "topic": "insurance",
+      "on_page_type": null,
+      "answered_by": [
+        "l2/insurance-and-payment"
+      ],
+      "evidence": "may need a separate authorisation code",
+      "needs_live": false
+    },
+    {
+      "id": "q017",
+      "text": "Do I have to pay the excess?",
+      "topic": "insurance",
+      "on_page_type": null,
+      "answered_by": [
+        "l2/insurance-and-payment"
+      ],
+      "evidence": "is the patient's responsibility",
+      "needs_live": false
+    },
+    {
+      "id": "q018",
+      "text": "Can I pay in cash?",
+      "topic": "payment",
+      "on_page_type": null,
+      "answered_by": [
+        "l2/insurance-and-payment"
+      ],
+      "evidence": "Cash is not accepted.",
+      "needs_live": false
+    },
+    {
+      "id": "q019",
+      "text": "When do I pay if I'm paying myself?",
+      "topic": "payment",
+      "on_page_type": null,
+      "answered_by": [
+        "l2/insurance-and-payment"
+      ],
+      "evidence": "paid at reception on the day of the appointment",
+      "needs_live": false
+    },
+    {
+      "id": "q020",
+      "text": "Can I cancel my appointment?",
+      "topic": "booking",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "at least 48 hours before the appointment",
+      "needs_live": false
+    },
+    {
+      "id": "q021",
+      "text": "Is there parking?",
+      "topic": "visiting",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "free at both sites",
+      "needs_live": false
+    },
+    {
+      "id": "q022",
+      "text": "Is the clinic wheelchair accessible?",
+      "topic": "visiting",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "step-free entrance and lifts",
+      "needs_live": false
+    },
+    {
+      "id": "q023",
+      "text": "What should I bring to my appointment?",
+      "topic": "visiting",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "photo ID",
+      "needs_live": false
+    },
+    {
+      "id": "q024",
+      "text": "Can I get my test results over the phone?",
+      "topic": "results",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "not given over the phone",
+      "needs_live": false
+    },
+    {
+      "id": "q025",
+      "text": "Do you have an emergency department?",
+      "topic": "identity",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "no emergency department",
+      "needs_live": false
+    },
+    {
+      "id": "q026",
+      "text": "Can I have an interpreter?",
+      "topic": "booking",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "Interpreters: available on request",
+      "needs_live": false
+    },
+    {
+      "id": "q027",
+      "text": "Can I see a general practitioner here?",
+      "topic": "offerings",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "No general practitioner (GP)",
+      "needs_live": false
+    },
+    {
+      "id": "q028",
+      "text": "What does this consultant specialise in?",
+      "topic": "consultant",
+      "on_page_type": "consultant",
+      "answered_by": [
+        "page_note"
+      ],
+      "needs_live": false
+    }
+  ]
+}

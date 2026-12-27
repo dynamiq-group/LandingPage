@@ -1,0 +1,11 @@
+[
+  {
+    "id": "c001",
+    "topic": "sleep trial length",
+    "fact_ids": [
+      "f0008",
+      "f0009"
+    ],
+    "summary": "Sleep trial length: the sleep-trial page says 45 nights from the day the bedding arrives; the FAQ says a 100-night sleep trial."
+  }
+]

@@ -2,7 +2,7 @@
  * DynamIQ — central website content.
  *
  * Almost everything a visitor reads lives in this file, so you can update
- * business details, copy, services, FAQs, founders and projects without
+ * business details, copy, services, FAQs and projects without
  * touching components. Search for "TODO" to find details to replace before launch.
  * Projects and contact details below are placeholders (marked "Sample" / TODO).
  */
@@ -22,12 +22,12 @@ export const site = {
 
 export const contact = {
   email: "hello@dynamiq.example", // TODO: real inbox
-  phone: "+91 98765 43210", // TODO: real number (dummy)
+  phone: "+91 70114 61130",
   address: "Studio 4, Placeholder Tech Park, Pune 411001", // TODO: real address (dummy)
   whatsapp: {
     // International format, digits only (country code first, no + or spaces).
-    number: "919876543210", // TODO: WhatsApp number (dummy)
-    display: "+91 98765 43210", // TODO
+    number: "917011461130",
+    display: "+91 70114 61130",
     prefill: "Hi DynamIQ, I'd like to talk about a project.",
   },
   responseTime: "within one business day", // TODO: confirm you can keep this promise
@@ -445,16 +445,6 @@ export const about = {
     { title: "Clear communication", detail: "Plain-language updates, no jargon walls, and a straight answer when something will take longer." },
     { title: "You own the result", detail: "Your code, your accounts, your data. Documented so anyone can pick it up." },
     { title: "We stick around", detail: "Launch is the start. We measure what happens next and keep improving it with you." },
-  ],
-  founders: [
-    {
-      name: "Pankaj Walture", // TODO: confirm
-      role: "Founder", // TODO
-      bio: "", // TODO: 2–3 sentences on your background and focus. Empty fields show as draft in development.
-      photo: "", // TODO: e.g. "/team/pankaj.jpg" placed in /public/team
-      linkedin: "", // TODO
-    },
-    // Add more founders by copying the object above.
   ],
 };
 

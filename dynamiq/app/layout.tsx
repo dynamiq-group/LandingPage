@@ -47,6 +47,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Without JS, none of these classes are set and everything stays visible. */}
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+        {process.env.NEXT_PUBLIC_VOQALIZE_KEY && (
+          <script
+            async
+            src="https://cdn.voqalize.com/sites/site.js"
+            data-key={process.env.NEXT_PUBLIC_VOQALIZE_KEY}
+          />
+        )}
       </head>
       <body className="min-h-dvh">
         <JsonLd

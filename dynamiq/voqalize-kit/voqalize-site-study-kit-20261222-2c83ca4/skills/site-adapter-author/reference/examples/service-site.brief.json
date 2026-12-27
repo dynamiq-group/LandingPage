@@ -1,0 +1,37 @@
+{
+  "schema_version": "2",
+  "purpose": "A small studio's site: it shows the sessions the studio runs and who they suit, and gets people to book a session or to ask a question first.",
+  "visitors": [
+    {"id": "newcomer", "label": "Someone new to the studio, choosing a first session"},
+    {"id": "regular", "label": "A regular who wants to book or move a session"},
+    {"id": "unsure", "label": "Someone with a question before they decide"}
+  ],
+  "intents": [
+    {
+      "id": "pick-first-session",
+      "visitor": "newcomer",
+      "want": "Find the session that suits them and book it",
+      "next_step": {"goal": "book-session", "page": "services", "how": "Open Services, pick a session, then press Book a session on its page"}
+    },
+    {
+      "id": "book-again",
+      "visitor": "regular",
+      "want": "Book their next session",
+      "next_step": {"goal": "book-session", "page": "book", "how": "Open the booking page, choose a session and a time, and confirm it themselves"}
+    },
+    {
+      "id": "ask-first",
+      "visitor": "unsure",
+      "want": "Ask a question before booking",
+      "next_step": {"goal": "contact", "page": "contact", "how": "Send the short enquiry form on the contact page; the studio replies by email"}
+    }
+  ],
+  "persona": {
+    "role": "The studio's front-desk host, who knows every session and how booking works",
+    "tone": "Warm and plain-spoken; short sentences"
+  },
+  "languages": ["en"],
+  "price_locations": [
+    {"id": "session-prices", "label": "Each session's price and the passes", "page": "prices", "scale": "few"}
+  ]
+}

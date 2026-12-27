@@ -860,7 +860,7 @@ html.intro-skip .brand-intro { display: none; }
 .cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--color-accent); }
 .cursor-ring {
   /* Drawn at the big size and scaled down, so growing is a compositor-only `scale` transition
-     (JS owns `transform` for position). 2.5px border × 0.405 ≈ 1px at rest. */
+     (JS owns `translate` for position). 2.5px border × 0.405 ≈ 1px at rest. */
   display: grid;
   place-items: center;
   width: 84px;

@@ -1,0 +1,59 @@
+{
+  "schema_version": "2",
+  "site": {
+    "site_id": "site_06b3168d08977066800085981b597380",
+    "origins": [
+      "http://localhost:3000"
+    ],
+    "name": "Rohan",
+    "languages": [
+      "en-IN"
+    ]
+  },
+  "run_id": "06b3168d-0ada-7c3b-8000-f290d97f8c81",
+  "status": "partial",
+  "platform": "nextjs",
+  "compiled_at": "2026-12-27T19:47:23Z",
+  "coverage": {
+    "questions": 30,
+    "l1_or_live_pct": 100.0,
+    "one_lookup_pct": 100.0,
+    "unanswered": []
+  },
+  "conflicts": [],
+  "checks": {
+    "validate": {
+      "status": "pass",
+      "passed": 15,
+      "failed": 0
+    },
+    "lint": {
+      "status": "pass",
+      "passed": 41,
+      "failed": 0
+    },
+    "facts": {
+      "status": "skipped",
+      "passed": 0,
+      "failed": 0,
+      "notes": "codebase study: not run (read from the site's code, not the live site)"
+    },
+    "adapter": {
+      "status": "skipped",
+      "passed": 0,
+      "failed": 0,
+      "notes": "codebase study: not run (read from the site's code, not the live site)"
+    },
+    "coverage": {
+      "status": "fail",
+      "passed": 30,
+      "failed": 0
+    }
+  },
+  "network": {
+    "blocked_hosts": []
+  },
+  "cost": {
+    "list_cost_cents": null
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "about": "Known platform defaults for the visitor-facing search URL and the protocols' search tools (reference data). The search template goes into discovery.json search (the type_search tool's shortcut is drafted from the site's own search form). Filters and sort are component site tools only: no URL grammar is kept here.",
+  "platforms": {
+    "shopify": {
+      "search": {
+        "url_template": "/search?q={query}&type=product",
+        "locale_prefix": "Markets and translated stores serve every route under a locale root such as /en-ca/; read it from the page's Shopify.routes.root (or the search form's action) and put it in front of the path.",
+        "reference": "https://shopify.dev/docs/storefronts/themes/navigation-search/search"
+      }
+    },
+    "woocommerce": {
+      "search": {
+        "url_template": "/?s={query}&post_type=product",
+        "reference": "https://woocommerce.github.io/code-reference/files/woocommerce-templates-product-searchform.html"
+      }
+    }
+  },
+  "protocols": {
+    "ucp_search_catalog": {
+      "tool": "search_catalog",
+      "where": "ucp_mcp tools/list",
+      "learn": "Read the tool's inputSchema from the tools/list answer already saved by probe.py: the query field, any sort field and the filter fields (a price range is often in minor units). One read-only call with a word from the site's vocabulary shows how results come back.",
+      "reference": "https://ucp.dev/"
+    },
+    "shopify_storefront_mcp": {
+      "tool": "search_shop_catalog",
+      "where": "shopify_mcp tools/list",
+      "learn": "Read the inputSchema (query, context and any filter or limit fields). One read-only call with a site word. Never call cart tools.",
+      "reference": "https://shopify.dev/docs/apps/build/storefront-mcp"
+    },
+    "wc_store_api": {
+      "endpoint": "/wp-json/wc/store/v1/products",
+      "query_param": "search",
+      "sort_param": "orderby",
+      "sort_values": [
+        "date",
+        "modified",
+        "id",
+        "include",
+        "title",
+        "slug",
+        "price",
+        "popularity",
+        "rating",
+        "menu_order"
+      ],
+      "order_param": "order",
+      "filter_params": [
+        "category",
+        "tag",
+        "attributes",
+        "min_price",
+        "max_price",
+        "stock_status",
+        "on_sale",
+        "rating"
+      ],
+      "learn": "GET ?search=<word>&per_page=5 and GET products/attributes (read-only). The Store API's orderby + order pair maps onto the storefront's orderby values (price + asc = price, price + desc = price-desc, date + desc = date, popularity, rating). Its min_price/max_price are in minor units; the storefront's are not.",
+      "reference": "https://github.com/woocommerce/woocommerce/blob/trunk/plugins/woocommerce/src/StoreApi/docs/products.md"
+    }
+  }
+}

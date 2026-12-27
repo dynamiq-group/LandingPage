@@ -189,7 +189,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
   const charCount = values.message.trim().length;
 
   return (
-    <form ref={formRef} noValidate onSubmit={onSubmit} className="rounded-[var(--radius-lg)] border border-rule bg-white/60 p-6 md:p-8">
+    <form ref={formRef} noValidate onSubmit={onSubmit} data-stage-thing="inquiry-form" className="rounded-[var(--radius-lg)] border border-rule bg-white/60 p-6 md:p-8">
       {TURNSTILE_SITE_KEY && (
         <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={renderTurnstile} />
       )}

@@ -1,0 +1,38 @@
+{
+  "run_id": "06b3168d-0ada-7c3b-8000-f290d97f8c81",
+  "agent_id": "06b30f33-4a63-7b0d-8000-23b0cca8adf3",
+  "kind": "initial",
+  "kit": {
+    "version": "20261222-2c83ca4",
+    "guide": "code-study/CODE_STUDY.md"
+  },
+  "upload": {
+    "attempt": 1,
+    "url": "https://storage.googleapis.com/voqalize-prod-sites/organizations/06b30f33-493d-7586-8000-ece0ab4bf5e6/sites/site_06b3168d08977066800085981b597380/runs/06b3168d-0ada-7c3b-8000-f290d97f8c81/upload/attempt-1.tar.gz?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=controlplane-runtime%40voqal-cloud-prod.iam.gserviceaccount.com%2F20261227%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261227T193648Z&X-Goog-Expires=86399&X-Goog-SignedHeaders=content-type%3Bhost%3Bx-goog-content-length-range%3Bx-goog-if-generation-match&X-Goog-Signature=6ac8515aa448766f24f9ebe319605eb44e904fa2c65c500731cb41b5587e6b4931e6e8edf3fe3b48bdbbf81389c4cd02fad55ce297772a3fbdd30ea5d50e54649e55bd7706668da995caeccf5be28e1428acdc34a52f878d729fbd5c9843882fbcb4232a3fb7b67bdc2e3166b26dc4572cdcfe364fa1354f87f8057c874a5a146246de2e5583774851093478bcea073b75aa29af8f5956a3ecf52fc3d548bd0f58b011cd1e4749a92c05fbbb7f007ef5c43efe320e3a27bcd0e3159a90b4281216beb10d4f3ec80b6b48ed33c7839f864c0f00a8be7ea0807050ad55c955cc609838d1c8ff3a0c86e570db9f690d75d48e4f0b737fc074f57f8f2be9f3535c7e",
+    "method": "PUT",
+    "headers": {
+      "Content-Type": "application/gzip",
+      "x-goog-if-generation-match": "0",
+      "x-goog-content-length-range": "0,52428800"
+    },
+    "max_bytes": 52428800,
+    "expires_at": "2026-12-28T19:36:47.870408Z"
+  },
+  "bundle": {
+    "site_id": "site_06b3168d08977066800085981b597380",
+    "run_id": "06b3168d-0ada-7c3b-8000-f290d97f8c81",
+    "origins": ["http://localhost:3000"],
+    "name": "Rohan",
+    "languages": ["en-IN"]
+  },
+  "live_key": {
+    "prefix": "pk_live_k6Yf",
+    "snippet": "<script async src=\"https://cdn.voqalize.com/sites/site.js\" data-key=\"pk_live_k6YfGV7Jxipe_6GqrwNSZGHfAwL4R-D8HnXOS479XWE\"></script>"
+  },
+  "local_testing": {
+    "origins": ["http://localhost:3000"],
+    "expires_at": {
+      "http://localhost:3000": "2027-01-03T19:36:48.510730+00:00"
+    }
+  }
+}

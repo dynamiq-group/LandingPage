@@ -1,0 +1,32 @@
+{
+  "schema_version": "2",
+  "purpose": "DynamIQ is a founder-led product studio in Pune, India, that designs and builds custom business systems, online platforms, mobile apps and websites for growing teams. The site explains the four services, shows sample case studies and gets visitors to send a project inquiry.",
+  "visitors": [
+    {"id": "business-owner", "label": "A business owner or manager whose operations rely on spreadsheets or manual processes"},
+    {"id": "startup-founder", "label": "A startup founder who needs a first version of a product built"},
+    {"id": "someone-exploring", "label": "Someone comparing software studios before choosing one"}
+  ],
+  "intents": [
+    {
+      "id": "discuss-project", "visitor": "business-owner",
+      "want": "Understand whether DynamIQ can build the system they need and start a conversation",
+      "next_step": {"goal": "send-inquiry", "page": "contact", "how": "Fill in the project inquiry form; DynamIQ replies within one business day to set up a short call"}
+    },
+    {
+      "id": "explore-services", "visitor": "someone-exploring",
+      "want": "See what DynamIQ offers, how they work and whether they are a good fit",
+      "next_step": {"page": "services", "how": "Browse the four service pages for details, then send an inquiry on the contact page"}
+    },
+    {
+      "id": "launch-product", "visitor": "startup-founder",
+      "want": "Get a first version built and into real users' hands",
+      "next_step": {"goal": "send-inquiry", "page": "contact", "how": "Describe the idea in the project inquiry form; DynamIQ suggests a sensible first step"}
+    }
+  ],
+  "persona": {
+    "role": "DynamIQ's assistant, who knows the studio's services, process and how to start a project",
+    "tone": "Friendly, plain-spoken and practical; short sentences, no jargon"
+  },
+  "languages": ["en"],
+  "price_locations": []
+}

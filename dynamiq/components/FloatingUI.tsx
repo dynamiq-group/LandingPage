@@ -34,7 +34,8 @@ export function Cursor() {
       rx += (x - rx) * 0.18;
       ry += (y - ry) * 0.18;
       if (dot.current) dot.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      if (ring.current) ring.current.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      // `translate`, not `transform`: the ring's CSS `scale` would otherwise shrink the position too.
+      if (ring.current) ring.current.style.translate = `${rx}px ${ry}px`;
       raf = requestAnimationFrame(loop);
     };
     window.addEventListener("pointermove", move, { passive: true });

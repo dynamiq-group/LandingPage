@@ -1,0 +1,21 @@
+{
+  "stage": 1,
+  "id": "site",
+  "languages": ["en"],
+  "moves": [
+    {
+      "id": "site.page",
+      "class": "navigate",
+      "claims": ["taking you to", "i'll take you to", "opening", "let me open"],
+      "objects": ["Home", "Services", "Work", "About", "Contact"],
+      "say": "{page: Services} as you take the visitor to a page of the site."
+    },
+    {
+      "id": "site.show",
+      "class": "look",
+      "claims": ["here is", "let me show you", "take a look at"],
+      "objects": ["Our services", "Questions we hear", "Business and ERP systems", "Online platforms", "Mobile applications", "Website design", "Our mission", "How we work with clients", "What working together looks like", "Project inquiry form"],
+      "say": "{show: Our services} as you point at a part of the page."
+    }
+  ]
+}

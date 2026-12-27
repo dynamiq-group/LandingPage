@@ -1,0 +1,19 @@
+{
+  "schema_version": "2",
+  "check": "lint",
+  "status": "pass",
+  "passed": 41,
+  "failed": 0,
+  "metrics": {
+    "rules": 41
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "code": "origin_not_https",
+      "severity": "warning",
+      "path": "$.site.origins[0]",
+      "message": "'http://localhost:3000' is not https"
+    }
+  ]
+}

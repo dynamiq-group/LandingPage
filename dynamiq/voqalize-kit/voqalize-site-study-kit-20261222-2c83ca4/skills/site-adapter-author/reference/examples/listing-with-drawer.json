@@ -1,0 +1,640 @@
+{
+  "schema_version": "1",
+  "site": {"origins": ["https://shop.example"], "platform": "custom"},
+  "navigation": {"router": "full_load", "settle_ms": 1200},
+  "dialog_roots": [{"any_of": [{"css_stable": "dialog[open]"}]}],
+  "page_types": [
+    {
+      "id": "home",
+      "label": "Home",
+      "kind": "home",
+      "match": {"url_patterns": ["^/$"]},
+      "components": [
+        {
+          "id": "search-box",
+          "hint": "search_box",
+          "label": "Search",
+          "root": {"any_of": [{"form_name": "site-search"}]},
+          "parts": {
+            "input": {"any_of": [{"aria_label": "Search the shop"}]},
+            "submit": {"any_of": [{"role": "button", "name": "Search"}]}
+          },
+          "typing_parts": ["input"]
+        },
+        {
+          "id": "cart-count",
+          "hint": "cart_indicator",
+          "label": "Cart",
+          "root": {"any_of": [{"data_attr": {"name": "data-cart-count"}}]},
+          "state": {"count": {"read": "text", "source": {"from": "text", "transform": "number"}}}
+        }
+      ],
+      "reads": {"cart_count": {"component": "cart-count", "state": "count"}}
+    },
+    {
+      "id": "category",
+      "label": "Category",
+      "kind": "listing",
+      "match": {"url_patterns": ["^/c/[a-z0-9-]+/?$", "^/search/?$"]},
+      "components": [
+        {
+          "id": "grid",
+          "hint": "listing_grid",
+          "label": "Products",
+          "root": {"any_of": [{"data_attr": {"name": "data-product-grid"}}]},
+          "rows": {
+            "each": {"any_of": [{"data_attr": {"name": "data-product-card"}}]},
+            "fields": {
+              "ref": {
+                "from": "attr",
+                "name": "href",
+                "target": {"any_of": [{"css_stable": "a[href^='/p/']"}]}
+              },
+              "text": {
+                "from": "text",
+                "target": {"any_of": [{"data_attr": {"name": "data-product-name"}}]},
+                "transform": "trim"
+              }
+            }
+          },
+          "state": {
+            "count": {
+              "read": "field",
+              "source": {
+                "from": "text",
+                "target": {"any_of": [{"data_attr": {"name": "data-result-count"}}]},
+                "transform": "number"
+              }
+            }
+          }
+        },
+        {
+          "id": "filters",
+          "hint": "filter_panel",
+          "label": "Filters",
+          "root": {"any_of": [{"id": "filter-drawer"}]},
+          "parts": {
+            "open": {"any_of": [{"role": "button", "name": "Filters", "match": "casefold"}]},
+            "apply": {"any_of": [{"role": "button", "name": "Apply", "match": "casefold"}]},
+            "close": {"any_of": [{"aria_label": "Close filters"}]}
+          },
+          "opener": {"part": "open", "closes_with": "close_part", "close_part": "close"},
+          "state": {"expanded": {"read": "aria_expanded", "part": "open"}}
+        },
+        {
+          "id": "filter-colour",
+          "hint": "facet",
+          "label": "Colour",
+          "root": {"any_of": [{"data_attr": {"name": "data-facet", "value": "colour"}}]},
+          "parts": {"options": {"any_of": [{"form_name": "colour"}]}},
+          "values": [{"label": "Black"}, {"label": "Blue"}, {"label": "Green"}, {"label": "White"}],
+          "state": {"selected": {"read": "checked", "part": "options"}}
+        },
+        {
+          "id": "sort",
+          "hint": "sort",
+          "label": "Sort by",
+          "root": {"any_of": [{"aria_label": "Sort by"}]},
+          "values": [
+            {"label": "Featured", "site_value": "featured"},
+            {"label": "Newest", "site_value": "newest"},
+            {"label": "Price, low to high", "site_value": "price-asc"}
+          ],
+          "state": {"value": {"read": "select_value"}}
+        },
+        {
+          "id": "pagination",
+          "hint": "pagination",
+          "label": "Pages",
+          "root": {"any_of": [{"aria_label": "Pagination"}]},
+          "parts": {
+            "next": {"any_of": [{"aria_label": "Next page"}]},
+            "prev": {"any_of": [{"aria_label": "Previous page"}]}
+          },
+          "state": {
+            "page": {
+              "read": "text",
+              "source": {
+                "from": "text",
+                "target": {"any_of": [{"css_stable": "[aria-current='page']"}]},
+                "transform": "number"
+              }
+            }
+          }
+        },
+        {
+          "id": "active-filters",
+          "hint": "active_filters",
+          "label": "Active filters",
+          "root": {"any_of": [{"aria_label": "Active filters"}]},
+          "parts": {"clear": {"any_of": [{"role": "button", "name": "Clear all", "match": "casefold"}]}},
+          "state": {
+            "chips": {
+              "read": "text",
+              "source": {
+                "from": "text",
+                "target": {"any_of": [{"data_attr": {"name": "data-active-filters"}}]}
+              }
+            }
+          }
+        },
+        {
+          "id": "search-box",
+          "hint": "search_box",
+          "label": "Search",
+          "root": {"any_of": [{"form_name": "site-search"}]},
+          "parts": {
+            "input": {"any_of": [{"aria_label": "Search the shop"}]},
+            "submit": {"any_of": [{"role": "button", "name": "Search"}]}
+          },
+          "typing_parts": ["input"]
+        },
+        {
+          "id": "cart-count",
+          "hint": "cart_indicator",
+          "label": "Cart",
+          "root": {"any_of": [{"data_attr": {"name": "data-cart-count"}}]},
+          "state": {"count": {"read": "text", "source": {"from": "text", "transform": "number"}}}
+        }
+      ],
+      "reads": {
+        "listing": {
+          "grid": "grid",
+          "count": {"component": "grid", "state": "count"},
+          "page": {"component": "pagination", "state": "page"},
+          "sort": {"component": "sort", "state": "value"},
+          "active_filters": {"component": "active-filters", "state": "chips"}
+        },
+        "cart_count": {"component": "cart-count", "state": "count"}
+      }
+    },
+    {
+      "id": "product",
+      "label": "Product",
+      "kind": "item",
+      "match": {"url_patterns": ["^/p/[a-z0-9-]+/?$"], "jsonld_type": "Product"},
+      "item_region": {"any_of": [{"data_attr": {"name": "data-product-main"}}]},
+      "components": [
+        {
+          "id": "item",
+          "hint": "item_detail",
+          "label": "Product",
+          "root": {"any_of": [{"data_attr": {"name": "data-product-main"}}]},
+          "state": {
+            "name": {"read": "field", "source": {"from": "jsonld", "path": "name"}},
+            "price": {
+              "read": "field",
+              "source": {"from": "jsonld", "path": "offers.price", "transform": "number"}
+            },
+            "currency": {"read": "field", "source": {"from": "jsonld", "path": "offers.priceCurrency"}},
+            "availability": {"read": "field", "source": {"from": "jsonld", "path": "offers.availability"}},
+            "ref": {"read": "field", "source": {"from": "url", "path": "^/p/([^/?#]+)"}}
+          }
+        },
+        {
+          "id": "option-size",
+          "hint": "option_picker",
+          "label": "Size",
+          "root": {"any_of": [{"form_name": "size"}]},
+          "values": [{"label": "S"}, {"label": "M"}, {"label": "L"}]
+        },
+        {
+          "id": "add-button",
+          "hint": "add_to_cart_button",
+          "label": "Add to cart",
+          "root": {"any_of": [{"data_attr": {"name": "data-add-to-cart"}}]}
+        },
+        {
+          "id": "details",
+          "hint": "section",
+          "label": "Details",
+          "root": {"any_of": [{"label_text": "Details", "element": "summary"}]}
+        },
+        {
+          "id": "size-guide-trigger",
+          "hint": "dialog_trigger",
+          "label": "Size guide",
+          "root": {"any_of": [{"role": "button", "name": "Size guide", "match": "casefold"}]}
+        },
+        {
+          "id": "size-guide",
+          "hint": "popup",
+          "label": "Size guide",
+          "root": {"any_of": [{"role": "dialog", "name": "Size guide", "match": "prefix"}]},
+          "parts": {"close": {"any_of": [{"aria_label": "Close"}]}}
+        },
+        {
+          "id": "compare",
+          "hint": "compare",
+          "label": "Compare",
+          "root": {"any_of": [{"data_attr": {"name": "data-compare"}}]},
+          "parts": {
+            "add": {"any_of": [{"role": "button", "name": "Add to compare"}]},
+            "remove": {"any_of": [{"role": "button", "name": "Remove from compare"}]}
+          },
+          "state": {"on": {"read": "aria_pressed", "part": "add"}},
+          "actions": [
+            {
+              "part": "add",
+              "label": "Add to compare",
+              "toggles": {"read": "aria_pressed", "part": "add"},
+              "undo_part": "remove"
+            }
+          ]
+        },
+        {
+          "id": "search-box",
+          "hint": "search_box",
+          "label": "Search",
+          "root": {"any_of": [{"form_name": "site-search"}]},
+          "parts": {
+            "input": {"any_of": [{"aria_label": "Search the shop"}]},
+            "submit": {"any_of": [{"role": "button", "name": "Search"}]}
+          },
+          "typing_parts": ["input"]
+        },
+        {
+          "id": "cart-count",
+          "hint": "cart_indicator",
+          "label": "Cart",
+          "root": {"any_of": [{"data_attr": {"name": "data-cart-count"}}]},
+          "state": {"count": {"read": "text", "source": {"from": "text", "transform": "number"}}}
+        }
+      ],
+      "reads": {
+        "item": "item",
+        "cart_count": {"component": "cart-count", "state": "count"},
+        "dialogs": ["size-guide"]
+      }
+    },
+    {
+      "id": "cart",
+      "label": "Cart",
+      "kind": "cart",
+      "match": {"url_patterns": ["^/cart/?$"]},
+      "components": [
+        {
+          "id": "cart-lines",
+          "hint": "cart_lines",
+          "label": "Cart lines",
+          "root": {"any_of": [{"data_attr": {"name": "data-cart"}}]},
+          "rows": {
+            "each": {"any_of": [{"data_attr": {"name": "data-cart-line"}}]},
+            "fields": {
+              "ref": {"from": "attr", "name": "data-line"},
+              "name": {
+                "from": "text",
+                "target": {"any_of": [{"data_attr": {"name": "data-line-name"}}]},
+                "transform": "trim"
+              },
+              "quantity": {"from": "attr", "name": "data-quantity", "transform": "number"}
+            }
+          },
+          "parts": {
+            "quantity": {"any_of": [{"aria_label": "Quantity"}]},
+            "update": {"any_of": [{"role": "button", "name": "Update", "match": "casefold"}]}
+          },
+          "typing_parts": ["quantity"],
+          "fields": {
+            "quantity": {
+              "label": "Quantity",
+              "type": "number",
+              "purpose": "quantity",
+              "required": true,
+              "max_length": 3
+            }
+          },
+          "state": {"lines": {"read": "text", "source": {"from": "text", "transform": "trim"}}}
+        },
+        {
+          "id": "cart-count",
+          "hint": "cart_indicator",
+          "label": "Cart",
+          "root": {"any_of": [{"data_attr": {"name": "data-cart-count"}}]},
+          "state": {"count": {"read": "text", "source": {"from": "text", "transform": "number"}}}
+        }
+      ],
+      "reads": {"cart": "cart-lines", "cart_count": {"component": "cart-count", "state": "count"}}
+    },
+    {
+      "id": "help",
+      "label": "Help page",
+      "kind": "policy",
+      "match": {"url_patterns": ["^/help/[a-z0-9-]+/?$"]}
+    }
+  ],
+  "pages": [
+    {"id": "home", "label": "Home", "path": "/"},
+    {"id": "delivery", "label": "Delivery", "path": "/help/delivery"},
+    {"id": "returns", "label": "Returns", "path": "/help/returns"},
+    {"id": "contact", "label": "Contact", "path": "/help/contact"},
+    {"id": "cart", "label": "Cart", "path": "/cart", "kind": "cart"}
+  ],
+  "listings": [
+    {"id": "new-in", "label": "New in", "path": "/c/new-in"},
+    {"id": "everything", "label": "Shop all", "path": "/c/all"}
+  ],
+  "overlays": [
+    {
+      "id": "newsletter",
+      "label": "Newsletter popup",
+      "root": {"any_of": [{"role": "dialog", "name": "Newsletter", "match": "prefix"}]},
+      "close": {"any_of": [{"aria_label": "Close newsletter"}]},
+      "kind": "newsletter"
+    },
+    {
+      "id": "cookies",
+      "label": "Cookie banner",
+      "root": {"any_of": [{"data_attr": {"name": "data-cookie-banner"}}]},
+      "kind": "cookie"
+    }
+  ],
+  "tools": [
+    {
+      "id": "filter_colour",
+      "title": "Filter by colour",
+      "description": "Opens the filters drawer if it is shut, ticks each colour the visitor names and applies them.",
+      "template": "filter_listing",
+      "available_on": ["category"],
+      "when": {"requires": [{"component": "filters", "part": "open"}], "dialog": "none_open"},
+      "args": [
+        {
+          "name": "colour",
+          "kind": "enum_multi",
+          "values": ["Black", "Blue", "Green", "White"],
+          "from_component": "filter-colour",
+          "required": true
+        }
+      ],
+      "steps": [
+        {"type": "read_state", "of": "cards", "save_as": "before"},
+        {
+          "type": "read_state",
+          "of": "state",
+          "component": "filters",
+          "state": "expanded",
+          "save_as": "panel_open"
+        },
+        {
+          "type": "click",
+          "target": {"component": "filters", "part": "open"},
+          "when": "vars.panel_open != true"
+        },
+        {
+          "type": "for_each",
+          "arg": "colour",
+          "steps": [
+            {
+              "type": "choose_option",
+              "group": {"component": "filter-colour", "part": "options"},
+              "value": "{args.colour}",
+              "value_match": "label_casefold",
+              "control": "auto"
+            }
+          ]
+        },
+        {"type": "click", "target": {"component": "filters", "part": "apply"}},
+        {"type": "wait_settled"},
+        {"type": "assert_changed", "of": "cards", "before_var": "before"}
+      ],
+      "read_back": [
+        {"what": "listing"},
+        {"what": "state", "component": "active-filters", "names": ["chips"]}
+      ],
+      "ends": "same_page"
+    },
+    {
+      "id": "sort_listing",
+      "title": "Sort the listing",
+      "description": "Sorts this listing in the order the visitor names.",
+      "template": "sort_listing",
+      "available_on": ["category"],
+      "when": {"requires": [{"component": "sort"}], "dialog": "none_open"},
+      "args": [
+        {
+          "name": "order",
+          "kind": "enum",
+          "values": ["Featured", "Newest", "Price, low to high"],
+          "from_component": "sort",
+          "required": true
+        }
+      ],
+      "steps": [
+        {"type": "read_state", "of": "cards", "save_as": "before"},
+        {
+          "type": "choose_option",
+          "group": {"component": "sort"},
+          "value": "{args.order}",
+          "value_match": "label_exact",
+          "control": "select"
+        },
+        {"type": "wait_settled"},
+        {"type": "assert_changed", "of": "cards", "before_var": "before"}
+      ],
+      "read_back": [{"what": "listing"}, {"what": "state", "component": "sort", "names": ["value"]}],
+      "ends": "same_page"
+    },
+    {
+      "id": "next_page",
+      "title": "Next page of the listing",
+      "description": "Opens the next page of this listing.",
+      "template": "next_page",
+      "available_on": ["category"],
+      "when": {"requires": [{"component": "pagination", "part": "next"}], "dialog": "none_open"},
+      "args": [],
+      "steps": [
+        {"type": "read_state", "of": "cards", "save_as": "before"},
+        {"type": "click", "target": {"component": "pagination", "part": "next"}},
+        {"type": "wait_settled"},
+        {"type": "assert_changed", "of": "cards", "before_var": "before"}
+      ],
+      "read_back": [{"what": "listing"}, {"what": "state", "component": "pagination", "names": ["page"]}],
+      "ends": "same_page"
+    },
+    {
+      "id": "clear_filters",
+      "title": "Clear the listing filters",
+      "description": "Clears every filter applied on this listing.",
+      "template": "clear_filters",
+      "available_on": ["category"],
+      "when": {"state": [{"component": "active-filters", "state": "chips", "not_empty": true}]},
+      "args": [],
+      "steps": [
+        {"type": "read_state", "of": "cards", "save_as": "before"},
+        {"type": "click", "target": {"component": "active-filters", "part": "clear"}},
+        {"type": "wait_settled"},
+        {"type": "assert_changed", "of": "cards", "before_var": "before"}
+      ],
+      "read_back": [{"what": "listing"}],
+      "ends": "same_page"
+    },
+    {
+      "id": "choose_size",
+      "title": "Choose a size",
+      "description": "Chooses the size the visitor names on this product.",
+      "template": "choose_option",
+      "available_on": ["product"],
+      "args": [
+        {
+          "name": "size",
+          "kind": "enum",
+          "values": ["S", "M", "L"],
+          "from_component": "option-size",
+          "required": true
+        }
+      ],
+      "steps": [
+        {
+          "type": "choose_option",
+          "group": {"component": "option-size"},
+          "value": "{args.size}",
+          "value_match": "label_exact",
+          "control": "auto"
+        },
+        {"type": "emit_read", "what": "item"}
+      ],
+      "read_back": [{"what": "item"}],
+      "ends": "same_page"
+    },
+    {
+      "id": "show_details",
+      "title": "Show the product details",
+      "description": "Opens the details section of this product and points at it.",
+      "template": "show_section",
+      "available_on": ["product"],
+      "when": {"requires": [{"component": "details"}]},
+      "args": [],
+      "steps": [
+        {"type": "scroll_to", "target": {"component": "details"}},
+        {"type": "highlight", "target": {"component": "details"}}
+      ],
+      "read_back": [{"what": "item"}],
+      "ends": "same_page"
+    },
+    {
+      "id": "read_size_guide",
+      "title": "Read the size guide",
+      "description": "Opens the size guide, reads it and closes it again.",
+      "template": "read_modal_info",
+      "available_on": ["product"],
+      "when": {"requires": [{"component": "size-guide-trigger"}], "dialog": "none_open"},
+      "args": [],
+      "steps": [
+        {"type": "click", "target": {"component": "size-guide-trigger"}},
+        {"type": "wait_for", "dialog": "open", "timeout_ms": 3000},
+        {"type": "read_dialog"},
+        {"type": "close_dialog_step", "close": {"component": "size-guide", "part": "close"}}
+      ],
+      "read_back": [{"what": "dialog_text"}],
+      "ends": "returns"
+    },
+    {
+      "id": "add_to_cart",
+      "title": "Add to cart",
+      "description": "Adds the chosen item to the cart and reads back the cart count.",
+      "template": "add_to_cart",
+      "available_on": ["product"],
+      "args": [],
+      "steps": [
+        {
+          "type": "read_field",
+          "source": {
+            "from": "text",
+            "target": {"any_of": [{"data_attr": {"name": "data-cart-count"}}]},
+            "transform": "number"
+          },
+          "save_as": "before"
+        },
+        {"type": "click", "target": {"component": "add-button"}},
+        {
+          "type": "assert_cart_increased",
+          "count": {
+            "from": "text",
+            "target": {"any_of": [{"data_attr": {"name": "data-cart-count"}}]},
+            "transform": "number"
+          },
+          "before_var": "before"
+        }
+      ],
+      "read_back": [{"what": "item"}],
+      "ends": "same_page"
+    },
+    {
+      "id": "compare_add",
+      "title": "Compare this product",
+      "description": "Adds the product on this page to the comparison list.",
+      "template": "custom",
+      "available_on": ["product"],
+      "when": {
+        "requires": [{"component": "compare", "part": "add"}],
+        "state": [{"component": "compare", "state": "on", "equals": "false"}]
+      },
+      "args": [],
+      "steps": [
+        {"type": "click", "target": {"component": "compare", "part": "add"}},
+        {"type": "wait_settled", "target": {"component": "compare"}}
+      ],
+      "read_back": [{"what": "state", "component": "compare", "names": ["on"]}],
+      "ends": "same_page",
+      "undo": {"tool": "compare_remove"},
+      "effect": {"reads": [{"component": "compare", "state": "on"}]}
+    },
+    {
+      "id": "compare_remove",
+      "title": "Stop comparing this product",
+      "description": "Takes the product on this page off the comparison list.",
+      "template": "custom",
+      "available_on": ["product"],
+      "when": {
+        "requires": [{"component": "compare", "part": "remove"}],
+        "state": [{"component": "compare", "state": "on", "equals": "true"}]
+      },
+      "args": [],
+      "steps": [
+        {"type": "click", "target": {"component": "compare", "part": "remove"}},
+        {"type": "wait_settled", "target": {"component": "compare"}}
+      ],
+      "read_back": [{"what": "state", "component": "compare", "names": ["on"]}],
+      "ends": "same_page",
+      "undo": {"tool": "compare_add"},
+      "effect": {"reads": [{"component": "compare", "state": "on"}]}
+    },
+    {
+      "id": "change_quantity",
+      "title": "Change a cart line's quantity",
+      "description": "Sets the quantity of one line in the cart and reads the line back.",
+      "template": "update_cart_line",
+      "available_on": ["cart"],
+      "args": [{"name": "quantity", "kind": "number", "min": 1, "max": 20, "required": true}],
+      "steps": [
+        {
+          "type": "type_text",
+          "target": {"component": "cart-lines", "part": "quantity"},
+          "arg": "quantity"
+        },
+        {"type": "click", "target": {"component": "cart-lines", "part": "update"}},
+        {"type": "wait_settled"}
+      ],
+      "read_back": [{"what": "state", "component": "cart-lines", "names": ["lines"]}],
+      "ends": "same_page"
+    },
+    {
+      "id": "search_site",
+      "title": "Search the site",
+      "description": "Types the visitor's words into the search box and opens the results.",
+      "template": "type_search",
+      "available_on": ["home", "category", "product"],
+      "args": [{"name": "query", "kind": "text", "max_length": 80, "required": true}],
+      "steps": [
+        {
+          "type": "type_text",
+          "target": {"component": "search-box", "part": "input"},
+          "arg": "query"
+        },
+        {"type": "click", "target": {"component": "search-box", "part": "submit"}}
+      ],
+      "read_back": [{"what": "listing"}],
+      "ends": "navigates"
+    }
+  ]
+}

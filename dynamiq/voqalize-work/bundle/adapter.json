@@ -1,0 +1,117 @@
+{
+  "schema_version": "2",
+  "site": {"origins": ["http://localhost:3000"], "platform": "nextjs"},
+  "navigation": {"router": "next", "settle_ms": 800},
+  "page_types": [
+    {
+      "id": "home", "label": "Home", "kind": "home",
+      "match": {"url_patterns": ["^/$"]},
+      "components": [
+        {"id": "services-accordion", "hint": "accordion", "label": "Our services",
+         "root": {"any_of": [{"id": "svc-title"}]}},
+        {"id": "faq", "hint": "accordion", "label": "Questions we hear",
+         "root": {"any_of": [{"id": "faq"}]}}
+      ]
+    },
+    {
+      "id": "services", "label": "Services", "kind": "other",
+      "match": {"url_patterns": ["^/services/?$"]},
+      "components": [
+        {"id": "erp-section", "hint": "section", "label": "Business and ERP systems",
+         "root": {"any_of": [{"id": "erp"}]}},
+        {"id": "platform-section", "hint": "section", "label": "Online platforms",
+         "root": {"any_of": [{"id": "platform"}]}},
+        {"id": "mobile-section", "hint": "section", "label": "Mobile applications",
+         "root": {"any_of": [{"id": "mobile"}]}},
+        {"id": "web-section", "hint": "section", "label": "Website design",
+         "root": {"any_of": [{"id": "web"}]}}
+      ]
+    },
+    {
+      "id": "work", "label": "Work", "kind": "listing",
+      "match": {"url_patterns": ["^/work/?$"]}
+    },
+    {
+      "id": "case-study", "label": "Case study", "kind": "article",
+      "match": {"url_patterns": ["^/work/[^/]+/?$"]}
+    },
+    {
+      "id": "about", "label": "About", "kind": "other",
+      "match": {"url_patterns": ["^/about/?$"]},
+      "components": [
+        {"id": "mission", "hint": "section", "label": "Our mission",
+         "root": {"any_of": [{"id": "mission-title"}]}},
+        {"id": "principles", "hint": "section", "label": "How we work with clients",
+         "root": {"any_of": [{"id": "principles-title"}]}},
+        {"id": "process", "hint": "section", "label": "What working together looks like",
+         "root": {"any_of": [{"id": "process-title"}]}}
+      ]
+    },
+    {
+      "id": "contact", "label": "Contact", "kind": "contact",
+      "match": {"url_patterns": ["^/contact/?$"]},
+      "components": [
+        {
+          "id": "inquiry-form", "hint": "form", "label": "Project inquiry form",
+          "root": {"any_of": [{"data_attr": {"name": "data-stage-thing", "value": "inquiry-form"}}]},
+          "parts": {
+            "name": {"any_of": [{"id": "name"}]},
+            "email": {"any_of": [{"id": "email"}]},
+            "company": {"any_of": [{"id": "company"}]},
+            "message": {"any_of": [{"id": "message"}]},
+            "send": {"any_of": [{"role": "button", "name": "Send Project Inquiry"}]}
+          },
+          "typing_parts": ["name", "email", "company", "message"],
+          "fields": {
+            "name": {"label": "Name", "type": "text", "purpose": "name", "required": true, "max_length": 100},
+            "email": {"label": "Email", "type": "email", "purpose": "email", "required": true, "max_length": 200},
+            "company": {"label": "Company", "type": "text", "purpose": "company", "required": false, "max_length": 120},
+            "message": {"label": "Project description", "type": "textarea", "purpose": "message", "required": true, "max_length": 2000}
+          },
+          "point_only_parts": [{"part": "send", "label": "Send Project Inquiry"}]
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {"id": "home", "label": "Home", "path": "/"},
+    {"id": "services", "label": "Services", "path": "/services"},
+    {"id": "work", "label": "Work", "path": "/work"},
+    {"id": "about", "label": "About", "path": "/about"},
+    {"id": "contact", "label": "Contact", "path": "/contact"}
+  ],
+  "goals": [
+    {
+      "id": "send-inquiry", "label": "Send Project Inquiry", "kind": "contact",
+      "page": "contact",
+      "locator": {"any_of": [{"role": "button", "name": "Send Project Inquiry"}]},
+      "next_step": "The visitor fills in the inquiry form and presses Send Project Inquiry; DynamIQ replies within one business day to set up a short call."
+    },
+    {
+      "id": "lets-talk", "label": "Let's talk", "kind": "contact",
+      "page": "home",
+      "locator": {"any_of": [{"role": "link", "name": "Let's talk"}]},
+      "next_step": "Takes the visitor to the contact page to send a project inquiry."
+    }
+  ],
+  "tools": [
+    {
+      "id": "fill_inquiry",
+      "title": "Fill in a form: Project inquiry",
+      "description": "Types the visitor's details into the form's declared fields and reads them back for the visitor to confirm.",
+      "template": "fill_form",
+      "available_on": ["contact"],
+      "args": [
+        {"name": "details", "kind": "map", "keys": ["name", "email", "company", "message"], "max_length": 2000, "required": true}
+      ],
+      "steps": [
+        {"type": "type_text", "target": {"component": "inquiry-form", "part": "name"}, "arg": "details"},
+        {"type": "type_text", "target": {"component": "inquiry-form", "part": "email"}, "arg": "details"},
+        {"type": "type_text", "target": {"component": "inquiry-form", "part": "company"}, "arg": "details"},
+        {"type": "type_text", "target": {"component": "inquiry-form", "part": "message"}, "arg": "details"}
+      ],
+      "read_back": [{"what": "item"}],
+      "ends": "same_page"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "executor_version": "2c83ca4b5504609cd3076e5c534347e462f72797",
+  "files": {
+    "lib/EXECUTOR_VERSION": "06ae2813e037e072090c6edeeb9ae465ccb4e7b5ac3d3d027364f32e8b6908ab",
+    "lib/executor.js": "9fef8181903c8ccfd040039cc0264df20df82e6b348ba9520fc7e60175ee2b8c",
+    "lib/gen/executor-args.gen.ts": "5f7dcf3fa99ce00aee8c1f2518760a608752feb9c301002725a752abfe6e770f",
+    "lib/gen/refused.gen.ts": "f5eccba5ef2d89ed03a2d7c9497116595e1027fc5da1530767a18a7ada566a96",
+    "lib/gen/regex-safety.gen.ts": "ac83d67ba918f5b2258f0cf11152eaa4e8002ff382144e4b82abc936b7d6b0a1",
+    "lib/requirements.txt": "c48be805c9a9e9808ac3858d485f6170fa1f03294b4c04a219ed2eeb05ef8e45",
+    "lib/reveal.js": "57c36096accaaad5929935a7ff642e29e4256612a4792b018e33fcc5858049d7",
+    "lib/watcher.js": "7ac73571a593181f80d51e33de08a00ca51c41b6b133dea9d2848a9a99ab235e",
+    "lib/wheels/voqalize_sitekit-0.1.0-py3-none-any.whl": "5608cfd5ecc14b9161e9488397ccd3b129ccba1b6ee7908e54b0abd5b8cae41f",
+    "schemas/adapter-test.schema.json": "124de6a719e182d5d7413720ceb25ed2c0253b60b574c83558c3c6a6d8100767",
+    "schemas/adapter.schema.json": "c43a6c4e16e7e37aba40b1a9549faf01957d4d55028cbfb28680e7446befc031",
+    "schemas/brief.schema.json": "164e6531509f238025069f827e62240f240d6a66e0878a6509184506e1a8a489",
+    "schemas/check-report.schema.json": "18357f15b7f88b91bf7c8391ec7acd0c515e90ff61962ba7fc01336b4bc0a2d5",
+    "schemas/discovery.schema.json": "7c0b967370d37f5284b8a4e7da6cf321f1b7ee8f0abfbd4eaf63ff9b76aa7427",
+    "schemas/fact.schema.json": "53f0acb621aa1fc81377f771d5d2c85d3bcc2de190f93f8c7ccb61688397aac0",
+    "schemas/l2-topics.schema.json": "0cf8db4a10e0701c0edf52edc4d6ee6d1118b7bce785560210e26ee9c1a5314a",
+    "schemas/manifest.schema.json": "6bb5a989a453cb979ae8123cf0f2fc19292aa492fe7d876e0589177e77a73a91",
+    "schemas/questions.schema.json": "41ae1ef266d81b209fc7b4b654305869f70eb8f8df3268b5a267ac1ea8701428",
+    "schemas/settings.schema.json": "ce80d2dbc2f165458fccb977550f40e69bcbcdca6fcfa9ac232933911e6f785e"
+  },
+  "repo_commit": "2c83ca4b5504609cd3076e5c534347e462f72797"
+}

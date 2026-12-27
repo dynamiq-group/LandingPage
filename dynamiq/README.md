@@ -17,7 +17,7 @@ Node 20.9+ required.
 
 | What | Where |
 |---|---|
-| All copy, services, examples, FAQ, founders, projects, contact details | `content/site.ts` (search for `TODO`) |
+| All copy, services, examples, FAQ, projects, contact details | `content/site.ts` (search for `TODO`) |
 | Colours, fonts, spacing tokens | `app/globals.css` (`@theme` block) |
 | Logo files | `public/brand/`, favicon `app/icon.png`, `app/apple-icon.png` |
 | Contact form handler | `app/api/contact/route.ts` |
@@ -31,8 +31,6 @@ Node 20.9+ required.
 Each project in `content/site.ts` has `status: "draft" | "published"`. A project only appears on the live site when it is **published and every field is filled in** (client, challenge, approach, solution, technology, results). In `npm run dev`, incomplete projects show with a yellow DRAFT label listing what's missing. Add cover images to `public/work/` and reference them as `image: "/work/name.jpg"`.
 
 To preview drafts on a deployed URL, set `NEXT_PUBLIC_SHOW_DRAFTS=true` on that deployment only (it also blocks search engines via robots.txt).
-
-The same rule hides a founder on the About page until their bio is filled in.
 
 ## Contact form setup (required before launch)
 
@@ -56,6 +54,5 @@ Vercel is the simplest: import the repo, add the environment variables, deploy. 
 - [ ] Email, WhatsApp number, social links in `content/site.ts`
 - [ ] Location and response-time promise in `content/site.ts`
 - [ ] Budget ranges/currency match how you price
-- [ ] Founder name, role, bio, photo, LinkedIn
 - [ ] At least one complete, published case study (or leave Work in its honest "on the way" state)
 - [ ] Check FAQ answers match how you actually work (timelines, ownership, support)

@@ -1,0 +1,65 @@
+{
+  "schema_version": "2",
+  "check": "coverage",
+  "status": "fail",
+  "passed": 30,
+  "failed": 0,
+  "metrics": {
+    "questions": 30,
+    "l1_or_live_pct": 100.0,
+    "one_lookup_pct": 100.0,
+    "unanswered": [],
+    "tiers": {
+      "l1": 28,
+      "l1_thin": 0,
+      "l2": 0,
+      "live": 2,
+      "unanswered": 0
+    }
+  },
+  "errors": [
+    {
+      "code": "evidence_missing",
+      "severity": "error",
+      "path": "$.questions[2].evidence",
+      "message": "q003: evidence is not in L1"
+    },
+    {
+      "code": "evidence_missing",
+      "severity": "error",
+      "path": "$.questions[3].evidence",
+      "message": "q004: evidence is not in L1"
+    },
+    {
+      "code": "evidence_missing",
+      "severity": "error",
+      "path": "$.questions[8].evidence",
+      "message": "q009: evidence is not in L1"
+    },
+    {
+      "code": "evidence_missing",
+      "severity": "error",
+      "path": "$.questions[11].evidence",
+      "message": "q012: evidence is not in L1"
+    },
+    {
+      "code": "evidence_missing",
+      "severity": "error",
+      "path": "$.questions[12].evidence",
+      "message": "q013: evidence is not in L1"
+    },
+    {
+      "code": "evidence_missing",
+      "severity": "error",
+      "path": "$.questions[17].evidence",
+      "message": "q018: evidence is not in L1"
+    },
+    {
+      "code": "evidence_missing",
+      "severity": "error",
+      "path": "$.questions[19].evidence",
+      "message": "q020: evidence is not in L1"
+    }
+  ],
+  "warnings": []
+}

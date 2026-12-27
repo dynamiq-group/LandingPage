@@ -1,0 +1,312 @@
+{
+  "schema_version": "1",
+  "questions": [
+    {
+      "id": "q001",
+      "text": "What do you sell?",
+      "topic": "offerings",
+      "on_page_type": "home",
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "stonewashed linen and cotton bedding, bath and table linen, sold online",
+      "needs_live": false
+    },
+    {
+      "id": "q002",
+      "text": "Do you have a store I can visit?",
+      "topic": "identity",
+      "on_page_type": "home",
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "Online only, no physical store.",
+      "needs_live": false
+    },
+    {
+      "id": "q003",
+      "text": "Do you ship to Canada?",
+      "topic": "shipping",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "Ships within the United States only.",
+      "needs_live": false
+    },
+    {
+      "id": "q004",
+      "text": "How much is this duvet cover?",
+      "topic": "price",
+      "on_page_type": "item",
+      "answered_by": [
+        "live:page"
+      ],
+      "needs_live": true
+    },
+    {
+      "id": "q005",
+      "text": "Is the Queen in stock in this colour?",
+      "topic": "stock",
+      "on_page_type": "item",
+      "answered_by": [
+        "live:page"
+      ],
+      "needs_live": true
+    },
+    {
+      "id": "q006",
+      "text": "Is shipping free?",
+      "topic": "shipping",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "free on orders of $75 or more",
+      "needs_live": false
+    },
+    {
+      "id": "q007",
+      "text": "How fast do you ship?",
+      "topic": "shipping",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "within 1–2 business days",
+      "needs_live": false
+    },
+    {
+      "id": "q008",
+      "text": "If I order today, when will it arrive?",
+      "topic": "shipping",
+      "on_page_type": "item",
+      "answered_by": [
+        "live:page"
+      ],
+      "needs_live": true
+    },
+    {
+      "id": "q009",
+      "text": "Can I return something?",
+      "topic": "returns",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "within 30 days of delivery",
+      "needs_live": false,
+      "follow_up_in": "l2/returns-and-exchanges"
+    },
+    {
+      "id": "q010",
+      "text": "Can I sleep on the sheets and still send them back?",
+      "topic": "returns",
+      "on_page_type": "item",
+      "answered_by": [
+        "l2/returns-and-exchanges"
+      ],
+      "evidence": "still be sent back within the sleep trial",
+      "needs_live": false
+    },
+    {
+      "id": "q011",
+      "text": "How long is the sleep trial?",
+      "topic": "returns",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "the site states two different lengths; ask a person",
+      "needs_live": false
+    },
+    {
+      "id": "q012",
+      "text": "Do I have to pay for return shipping?",
+      "topic": "returns",
+      "on_page_type": null,
+      "answered_by": [
+        "l2/returns-and-exchanges"
+      ],
+      "evidence": "Returns within the United States are free",
+      "needs_live": false
+    },
+    {
+      "id": "q013",
+      "text": "When will I get my refund?",
+      "topic": "returns",
+      "on_page_type": null,
+      "answered_by": [
+        "l2/returns-and-exchanges"
+      ],
+      "evidence": "within 5–7 business days",
+      "needs_live": false
+    },
+    {
+      "id": "q014",
+      "text": "Can I return something I bought on sale?",
+      "topic": "returns",
+      "on_page_type": "item",
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "Final Sale items cannot be returned or exchanged.",
+      "needs_live": false
+    },
+    {
+      "id": "q015",
+      "text": "My sheets arrived torn. What do I do?",
+      "topic": "returns",
+      "on_page_type": null,
+      "answered_by": [
+        "l2/returns-and-exchanges"
+      ],
+      "evidence": "within 7 days of delivery with a photo",
+      "needs_live": false
+    },
+    {
+      "id": "q016",
+      "text": "What size duvet cover do I need for a Queen bed?",
+      "topic": "sizing",
+      "on_page_type": "item",
+      "answered_by": [
+        "l2/bed-sizes-and-fit"
+      ],
+      "evidence": "Full/Queen: 90 x 92 in",
+      "needs_live": false
+    },
+    {
+      "id": "q017",
+      "text": "Will the fitted sheet fit my deep mattress?",
+      "topic": "sizing",
+      "on_page_type": "item",
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "the deepest mattress it fits",
+      "needs_live": false,
+      "follow_up_in": "l2/bed-sizes-and-fit"
+    },
+    {
+      "id": "q018",
+      "text": "Does linen shrink?",
+      "topic": "care",
+      "on_page_type": "item",
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "shrinkage is minimal",
+      "needs_live": false,
+      "follow_up_in": "l2/bed-sizes-and-fit"
+    },
+    {
+      "id": "q019",
+      "text": "How do I wash it?",
+      "topic": "care",
+      "on_page_type": "item",
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "machine wash warm, tumble dry low",
+      "needs_live": false
+    },
+    {
+      "id": "q020",
+      "text": "Why does it look so wrinkled in the photos?",
+      "topic": "product",
+      "on_page_type": "item",
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "gentle creasing is part of the look",
+      "needs_live": false
+    },
+    {
+      "id": "q021",
+      "text": "What does GSM mean?",
+      "topic": "product",
+      "on_page_type": "item",
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "fabric weight in grams per square metre",
+      "needs_live": false
+    },
+    {
+      "id": "q022",
+      "text": "Can I pay with PayPal?",
+      "topic": "payments",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "PayPal",
+      "needs_live": false
+    },
+    {
+      "id": "q023",
+      "text": "Where is my order?",
+      "topic": "orders",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "tracking link in the shipping confirmation email",
+      "needs_live": false
+    },
+    {
+      "id": "q024",
+      "text": "Can you embroider my initials on the pillowcases?",
+      "topic": "offerings",
+      "on_page_type": "item",
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "no monogramming",
+      "needs_live": false
+    },
+    {
+      "id": "q025",
+      "text": "How do I talk to someone?",
+      "topic": "contact",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "1-800-555-0142",
+      "needs_live": false
+    },
+    {
+      "id": "q026",
+      "text": "What is this duvet cover made of?",
+      "topic": "product",
+      "on_page_type": "item",
+      "answered_by": [
+        "page_note"
+      ],
+      "needs_live": false
+    },
+    {
+      "id": "q027",
+      "text": "Do you sell gift cards?",
+      "topic": "offerings",
+      "on_page_type": null,
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "Digital gift cards",
+      "needs_live": false
+    },
+    {
+      "id": "q028",
+      "text": "Is the fabric treated with chemicals?",
+      "topic": "product",
+      "on_page_type": "item",
+      "answered_by": [
+        "L1"
+      ],
+      "evidence": "tested for harmful substances",
+      "needs_live": false
+    }
+  ]
+}
